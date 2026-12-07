@@ -1,0 +1,1450 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>B'EAURO — Бюро красоты и эстетики в Новосибирске</title>
+  <meta name="description" content="Салон красоты B'EAURO в Новосибирске (ул. Каменская, 84В, м. Сибирская). Маникюр, педикюр, стрижки, ресницы, брови, массаж и косметология. Рейтинг 5.0." />
+  <link rel="icon" href="logo.png" type="image/png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,500&family=Manrope:wght@400..800&display=swap" />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,500&family=Manrope:wght@400..800&display=swap" media="print" onload="this.media='all'" />
+  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,500&family=Manrope:wght@400..800&display=swap" /></noscript>
+  <style>
+    :root {
+      --bg: #faf8f4;
+      --bg-sage: #f1f4ee;
+      --bg-coffee: #f4eee7;
+      --surface: #ffffff;
+      --text: #2e241e;
+      --muted: #6c6158;
+      --light: #998e84;
+      --border: #e5dfd6;
+      --border-s: #d2c8bc;
+      --sage: #566848;
+      --sage-h: #455539;
+      --sage-soft: #e6eee0;
+      --sage-tint: #f3f7ef;
+      --coffee: #7c5840;
+      --r-sm: 12px;
+      --r-md: 18px;
+      --r-lg: 22px;
+      --sh-sm: 0 2px 8px rgba(46, 36, 30, 0.05);
+      --sh-md: 0 10px 26px -10px rgba(46, 36, 30, 0.13);
+      --container: 1140px;
+      --serif: 'Cormorant Garamond', Georgia, serif;
+      --sans: 'Manrope', -apple-system, BlinkMacSystemFont, sans-serif;
+      --ease: cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html {
+      scroll-behavior: smooth;
+      font-family: var(--sans);
+      color: var(--text);
+      background: var(--bg);
+      -webkit-font-smoothing: antialiased;
+      -webkit-text-size-adjust: 100%;
+    }
+    body { overflow-x: clip; line-height: 1.5; }
+    body.modal-open { overflow: hidden; }
+    img { display: block; max-width: 100%; }
+    a { color: inherit; text-decoration: none; touch-action: manipulation; }
+    button {
+      font-family: inherit;
+      cursor: pointer;
+      border: none;
+      background: none;
+      color: inherit;
+      touch-action: manipulation;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .hidden { display: none !important; }
+    .container { width: 100%; max-width: var(--container); margin: 0 auto; padding: 0 22px; }
+
+    /* Прогресс прокрутки (аппаратный GPU) */
+    #scroll-progress {
+      position: fixed;
+      top: 0; left: 0;
+      width: 100%; height: 2.5px;
+      background: linear-gradient(90deg, var(--coffee), var(--sage));
+      transform: translate3d(-100%, 0, 0);
+      z-index: 1000;
+      pointer-events: none;
+    }
+
+    /* Шапка в одну строку */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 120;
+      background: rgba(250, 248, 244, 0.98);
+      border-bottom: 1px solid var(--border);
+      transition: box-shadow 0.2s ease;
+      contain: layout style;
+    }
+    header.scrolled { box-shadow: 0 6px 20px -10px rgba(46, 36, 30, 0.14); }
+
+    .header-inner {
+      height: 68px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: nowrap;
+    }
+
+    .brand { display: flex; align-items: center; flex-shrink: 0; }
+    .brand-logo-wrap {
+      height: 40px;
+      border-radius: 10px;
+      overflow: hidden;
+      background: var(--sage);
+      display: flex;
+      align-items: center;
+    }
+    .brand-logo-wrap img { height: 100%; width: auto; object-fit: contain; }
+
+    nav.desktop-nav { display: flex; align-items: center; gap: 22px; flex-shrink: 0; }
+    nav.desktop-nav a {
+      font-size: 13.5px;
+      font-weight: 600;
+      color: var(--muted);
+      white-space: nowrap;
+      flex-shrink: 0;
+      position: relative;
+      transition: color 0.18s;
+    }
+    nav.desktop-nav a::after {
+      content: '';
+      position: absolute;
+      left: 0; right: 0; bottom: -5px;
+      height: 2px;
+      border-radius: 2px;
+      background: var(--sage);
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform 0.25s var(--ease);
+    }
+    nav.desktop-nav a:hover, nav.desktop-nav a.active { color: var(--text); }
+    nav.desktop-nav a:hover::after, nav.desktop-nav a.active::after { transform: scaleX(1); }
+
+    .header-actions { display: flex; align-items: center; gap: 10px; flex-shrink: 0; white-space: nowrap; }
+    .phone-link {
+      font-size: 13.5px;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+      color: var(--coffee);
+      white-space: nowrap;
+      padding: 7px 10px;
+      border-radius: 10px;
+    }
+    .phone-link:hover { background: var(--bg-coffee); }
+
+    /* Кнопки */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      font-size: 14px;
+      font-weight: 600;
+      border-radius: 999px;
+      padding: 11px 22px;
+      white-space: nowrap;
+      flex-shrink: 0;
+      transition: transform 0.22s var(--ease), background-color 0.18s ease, border-color 0.18s ease;
+    }
+    .btn-sage { background: var(--sage); color: #fff; }
+    .btn-coffee { background: var(--coffee); color: #fff; }
+    .btn-outline { background: var(--surface); color: var(--text); border: 1px solid var(--border-s); }
+
+    @media (hover: hover) {
+      .btn-sage:hover { background: var(--sage-h); transform: translateY(-1px); }
+      .btn-coffee:hover { background: #674732; transform: translateY(-1px); }
+      .btn-outline:hover { border-color: var(--sage); color: var(--sage); background: var(--sage-tint); }
+    }
+    .btn:active { transform: scale(0.97) !important; }
+
+    .cart-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 13px;
+      border-radius: 999px;
+      border: 1px solid var(--border-s);
+      background: var(--surface);
+      font-size: 13px;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+    .cart-count {
+      min-width: 19px; height: 19px;
+      padding: 0 5px;
+      border-radius: 999px;
+      background: var(--coffee);
+      color: #fff;
+      font-size: 11px;
+      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* Бургер */
+    .burger-btn {
+      display: none;
+      width: 40px; height: 40px;
+      border-radius: 11px;
+      border: 1px solid var(--border-s);
+      background: var(--surface);
+      align-items: center;
+      justify-content: center;
+      flex-direction: column;
+      gap: 5px;
+    }
+    .burger-btn span { width: 17px; height: 1.8px; background: var(--text); border-radius: 2px; transition: transform 0.22s var(--ease), opacity 0.18s; }
+    .burger-btn.open span:nth-child(1) { transform: translateY(6.8px) rotate(45deg); }
+    .burger-btn.open span:nth-child(2) { opacity: 0; }
+    .burger-btn.open span:nth-child(3) { transform: translateY(-6.8px) rotate(-45deg); }
+
+    .mobile-menu { display: none; background: var(--surface); border-bottom: 1px solid var(--border); padding: 8px 16px 14px; }
+    .mobile-menu.open { display: flex; flex-direction: column; gap: 2px; }
+    .mobile-menu a { padding: 11px 12px; border-radius: 10px; font-weight: 600; font-size: 15px; display: flex; justify-content: space-between; }
+    .mobile-menu a:active { background: var(--bg-sage); }
+
+    /* Секции */
+    section { padding: 62px 0; contain: layout style; }
+    .lazy-section { content-visibility: auto; contain-intrinsic-size: auto 520px; }
+    .section-sage { background: var(--bg-sage); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
+    .section-white { background: var(--surface); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--coffee);
+      margin-bottom: 8px;
+    }
+    .eyebrow::before { content: ''; width: 18px; height: 1.5px; background: currentColor; border-radius: 2px; }
+
+    .section-title {
+      font-family: var(--serif);
+      font-size: clamp(30px, 4vw, 44px);
+      font-weight: 600;
+      line-height: 1.06;
+      letter-spacing: -0.015em;
+      margin-bottom: 10px;
+    }
+    .section-title em { font-style: italic; color: var(--sage); }
+    .section-lead { font-size: 14.5px; color: var(--muted); max-width: 480px; margin-bottom: 24px; }
+
+    /* Hero — 3 ключевых фото сразу */
+    .hero {
+      padding: 36px 0 56px;
+      background: radial-gradient(560px circle at 90% 10%, rgba(86, 104, 72, 0.11), transparent 65%);
+    }
+    .hero-grid { display: grid; grid-template-columns: 0.95fr 1.05fr; gap: 38px; align-items: center; }
+
+    .hero-rating {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 5px 13px;
+      border-radius: 999px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      font-size: 12.5px;
+      font-weight: 700;
+      margin-bottom: 16px;
+    }
+    .stars { color: #df9f28; letter-spacing: 1px; }
+
+    .hero h1 {
+      font-family: var(--serif);
+      font-size: clamp(36px, 4.8vw, 56px);
+      font-weight: 600;
+      line-height: 1.04;
+      letter-spacing: -0.02em;
+      margin-bottom: 14px;
+    }
+    .hero h1 em { font-style: italic; color: var(--sage); }
+    .hero-desc { font-size: 15px; color: var(--muted); max-width: 440px; margin-bottom: 22px; }
+    .hero-buttons { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 20px; }
+    .hero-chips { display: flex; flex-wrap: wrap; gap: 8px; }
+    .hero-chip {
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: var(--bg-coffee);
+      border: 1px solid var(--border);
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--coffee);
+    }
+
+    .hero-media { display: grid; gap: 10px; }
+    .hero-main-img {
+      border-radius: var(--r-lg);
+      overflow: hidden;
+      aspect-ratio: 16 / 10;
+      background: var(--bg-coffee);
+      box-shadow: var(--sh-md);
+      cursor: zoom-in;
+      position: relative;
+    }
+    .hero-sub-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .hero-sub-img {
+      border-radius: var(--r-md);
+      overflow: hidden;
+      height: 160px;
+      background: var(--bg-coffee);
+      box-shadow: var(--sh-sm);
+      cursor: zoom-in;
+      position: relative;
+    }
+    .hero-main-img img, .hero-sub-img img { width: 100%; height: 100%; object-fit: cover; }
+    .photo-tag {
+      position: absolute;
+      left: 10px; bottom: 10px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(250, 248, 244, 0.94);
+      color: var(--text);
+      font-size: 11.5px;
+      font-weight: 700;
+    }
+
+    /* Галерея: все 8 остальных фото сразу видны клиенту! */
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+    }
+    .gallery-card {
+      border-radius: var(--r-md);
+      overflow: hidden;
+      aspect-ratio: 3 / 4;
+      position: relative;
+      background: var(--bg-coffee);
+      box-shadow: var(--sh-sm);
+      cursor: zoom-in;
+    }
+    .gallery-card img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.35s var(--ease); }
+    @media (hover: hover) { .gallery-card:hover img { transform: scale(1.04); } }
+    .gallery-cap {
+      position: absolute;
+      left: 0; right: 0; bottom: 0;
+      padding: 26px 12px 10px;
+      background: linear-gradient(transparent, rgba(38, 30, 24, 0.76));
+      color: #fff;
+      font-size: 12.5px;
+      font-weight: 600;
+    }
+
+    /* Прайс-лист */
+    .price-toolbar { display: flex; flex-direction: column; gap: 12px; margin-bottom: 18px; }
+    .search-box { position: relative; max-width: 460px; }
+    .search-box svg { position: absolute; left: 15px; top: 50%; transform: translateY(-50%); color: var(--light); pointer-events: none; }
+    .search-box input {
+      width: 100%;
+      padding: 12px 40px;
+      border-radius: 999px;
+      border: 1px solid var(--border-s);
+      background: var(--surface);
+      font-family: inherit;
+      font-size: 14.5px;
+      color: var(--text);
+      outline: none;
+    }
+    .search-box input:focus { border-color: var(--sage); }
+    .search-clear {
+      position: absolute;
+      right: 10px; top: 50%;
+      transform: translateY(-50%);
+      width: 26px; height: 26px;
+      border-radius: 50%;
+      background: var(--bg-sage);
+      color: var(--muted);
+      font-size: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .cat-tabs { display: flex; flex-wrap: wrap; gap: 7px; }
+    .cat-tab {
+      padding: 8px 14px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--muted);
+      white-space: nowrap;
+    }
+    .cat-tab.active { background: var(--sage); border-color: var(--sage); color: #fff; }
+    .cat-tab small { opacity: 0.72; margin-left: 4px; font-weight: 500; }
+
+    .price-layout { display: grid; grid-template-columns: 1fr 300px; gap: 22px; align-items: start; }
+    .price-panel { background: var(--surface); border: 1px solid var(--border); border-radius: var(--r-lg); padding: 22px; box-shadow: var(--sh-sm); }
+    .price-cat-header { display: flex; align-items: baseline; justify-content: space-between; padding-bottom: 12px; margin-bottom: 4px; border-bottom: 1px solid var(--border); }
+    .price-cat-header h3 { font-family: var(--serif); font-size: 26px; font-weight: 600; }
+    .price-cat-header span { font-size: 12px; color: var(--muted); }
+
+    .service-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 12px 6px;
+      border-bottom: 1px solid #f0ece5;
+    }
+    .service-row:last-of-type { border-bottom: none; }
+    .service-info { flex: 1; min-width: 0; }
+    .service-cat-pill { display: inline-block; font-size: 10.5px; font-weight: 700; color: var(--sage); background: var(--sage-soft); padding: 2px 7px; border-radius: 6px; margin-bottom: 2px; }
+    .service-name { font-size: 14.5px; font-weight: 600; line-height: 1.32; }
+    .service-desc { font-size: 12px; color: var(--muted); margin-top: 2px; }
+    .service-right { display: flex; align-items: center; gap: 10px; flex-shrink: 0; }
+    .service-price { font-size: 15px; font-weight: 800; font-variant-numeric: tabular-nums; white-space: nowrap; color: var(--coffee); }
+    .add-btn {
+      width: 32px; height: 32px;
+      border-radius: 50%;
+      border: 1px solid var(--border-s);
+      background: var(--surface);
+      font-size: 18px;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .add-btn.added { background: var(--sage); border-color: var(--sage); color: #fff; font-size: 13px; }
+
+    .expand-wrap { margin-top: 12px; padding-top: 12px; border-top: 1px dashed var(--border-s); }
+    .expand-btn {
+      width: 100%;
+      padding: 11px 16px;
+      border-radius: 12px;
+      background: var(--sage-tint);
+      border: 1px solid #d5e2cb;
+      color: var(--sage);
+      font-size: 13.5px;
+      font-weight: 700;
+    }
+
+    .empty-search { text-align: center; padding: 30px 12px; color: var(--muted); font-size: 14px; }
+
+    /* Карточка «Ваш визит» */
+    .visit-card {
+      position: sticky;
+      top: 86px;
+      background: var(--sage-tint);
+      border: 1px solid #d5e1cb;
+      border-radius: var(--r-lg);
+      padding: 20px;
+    }
+    .visit-head { display: flex; align-items: baseline; justify-content: space-between; margin-bottom: 4px; }
+    .visit-head h4 { font-family: var(--serif); font-size: 24px; font-weight: 600; }
+    .visit-clear { font-size: 12px; color: var(--muted); text-decoration: underline; }
+    .visit-items { display: flex; flex-direction: column; gap: 8px; max-height: 220px; overflow-y: auto; margin: 12px 0; }
+    .visit-item { display: flex; align-items: flex-start; justify-content: space-between; gap: 8px; padding: 8px 10px; border-radius: 10px; background: #fff; border: 1px solid var(--border); font-size: 12.5px; }
+    .visit-item-price { font-weight: 700; color: var(--coffee); white-space: nowrap; }
+    .visit-item-del { color: var(--light); font-size: 16px; line-height: 1; }
+    .visit-empty { padding: 14px 10px; border-radius: 10px; border: 1px dashed var(--border-s); background: rgba(255, 255, 255, 0.7); text-align: center; font-size: 12.5px; color: var(--muted); margin: 12px 0; }
+    .visit-total-row { display: flex; justify-content: space-between; align-items: baseline; padding-top: 10px; margin-bottom: 12px; border-top: 1px solid #d5e1cb; }
+    .visit-total-row span { font-size: 13px; color: var(--muted); }
+    .visit-total-row strong { font-size: 21px; font-weight: 800; font-variant-numeric: tabular-nums; }
+    .visit-card .btn { width: 100%; }
+
+    /* О бюро */
+    .about-grid { display: grid; grid-template-columns: 0.9fr 1.1fr; gap: 34px; align-items: center; }
+    .about-logo-box { border-radius: var(--r-md); background: var(--sage); padding: 24px; box-shadow: var(--sh-sm); }
+    .about-logo-box img { width: 100%; height: auto; }
+    .about-text p { font-size: 14.5px; color: var(--muted); margin-bottom: 12px; }
+    .about-pills { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 14px; }
+    .about-pill { padding: 6px 12px; border-radius: 999px; font-size: 12px; font-weight: 600; background: var(--bg-coffee); color: var(--coffee); border: 1px solid var(--border); }
+
+    /* Отзывы */
+    .reviews-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 16px; flex-wrap: wrap; margin-bottom: 22px; }
+    .yandex-pill { display: inline-flex; align-items: center; gap: 10px; padding: 10px 16px; border-radius: var(--r-md); background: var(--surface); border: 1px solid var(--border); }
+    .yandex-pill b { font-family: var(--serif); font-size: 32px; line-height: 1; color: var(--sage); }
+    .yandex-pill span { display: block; font-size: 11.5px; color: var(--muted); }
+
+    .reviews-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+    .review-card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--r-md); padding: 20px; display: flex; flex-direction: column; justify-content: space-between; }
+    .review-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 10px; }
+    .review-author { display: flex; align-items: center; gap: 9px; }
+    .review-avatar { width: 34px; height: 34px; border-radius: 50%; background: var(--sage-soft); color: var(--sage); font-weight: 800; font-size: 13px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+    .review-author strong { display: block; font-size: 14px; }
+    .review-date { font-size: 11px; color: var(--light); }
+    .review-text { font-size: 13.5px; line-height: 1.55; color: var(--text); margin-bottom: 12px; }
+    .review-tag { align-self: flex-start; font-size: 11px; font-weight: 600; color: var(--coffee); background: var(--bg-coffee); padding: 4px 10px; border-radius: 999px; }
+
+    /* Контакты */
+    .contacts-grid { display: grid; grid-template-columns: 0.9fr 1.1fr; gap: 20px; align-items: stretch; }
+    .contact-card { background: var(--bg-coffee); border: 1px solid var(--border); border-radius: var(--r-lg); padding: 24px; display: flex; flex-direction: column; justify-content: space-between; }
+    .contact-item { padding: 12px 0; border-bottom: 1px solid #e3d9ce; }
+    .contact-item:last-of-type { border-bottom: none; }
+    .contact-label { font-size: 10.5px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--light); margin-bottom: 3px; }
+    .contact-value { font-size: 16px; font-weight: 700; }
+    .contact-btns { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 18px; }
+    .map-card { border-radius: var(--r-lg); overflow: hidden; border: 1px solid var(--border); min-height: 290px; background: var(--bg-sage); position: relative; }
+    .map-card iframe { width: 100%; height: 100%; min-height: 290px; border: 0; display: block; }
+    .map-placeholder { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; font-size: 13px; color: var(--muted); }
+
+    /* Подвал */
+    footer { background: var(--bg-sage); border-top: 1px solid var(--border); padding: 24px 0; color: var(--muted); font-size: 12.5px; }
+    .footer-inner { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px; }
+    .footer-logo { height: 30px; border-radius: 7px; overflow: hidden; background: var(--sage); display: inline-flex; }
+    .footer-logo img { height: 100%; width: auto; }
+
+    /* Toast */
+    #toast {
+      position: fixed;
+      left: 50%; bottom: 24px;
+      transform: translate3d(-50%, 20px, 0);
+      background: var(--sage);
+      color: #fff;
+      padding: 10px 16px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 600;
+      z-index: 400;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s, transform 0.24s var(--ease);
+      white-space: nowrap;
+      max-width: 90vw;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    #toast.show { opacity: 1; transform: translate3d(-50%, 0, 0); }
+
+    /* Мобильная нижняя панель */
+    .mobile-dock {
+      display: none;
+      position: fixed;
+      left: 12px; right: 12px;
+      bottom: calc(10px + env(safe-area-inset-bottom));
+      z-index: 150;
+      background: #ffffff;
+      border: 1px solid var(--border-s);
+      border-radius: 999px;
+      padding: 5px;
+      box-shadow: 0 10px 28px rgba(46, 36, 30, 0.16);
+      gap: 5px;
+    }
+    .mobile-dock a, .mobile-dock button {
+      flex: 1;
+      min-height: 42px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--text);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+    }
+    .mobile-dock .dock-primary { flex: 1.45; background: var(--sage); color: #fff; }
+
+    /* Модальные окна */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(34, 26, 21, 0.58);
+      z-index: 500;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+    }
+    .modal-box {
+      background: var(--surface);
+      border-radius: var(--r-lg);
+      max-width: 480px;
+      width: 100%;
+      max-height: 90vh;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+    .modal-handle { display: none; width: 38px; height: 4px; border-radius: 999px; background: var(--border-s); margin: 10px auto 0; flex-shrink: 0; }
+    .modal-header { padding: 16px 20px; border-bottom: 1px solid var(--border); display: flex; align-items: center; justify-content: space-between; }
+    .modal-header h3 { font-family: var(--serif); font-size: 25px; font-weight: 600; }
+    .modal-close { width: 34px; height: 34px; border-radius: 50%; border: 1px solid var(--border); font-size: 19px; color: var(--muted); display: flex; align-items: center; justify-content: center; }
+    .modal-body { padding: 18px 20px; overflow-y: auto; -webkit-overflow-scrolling: touch; }
+    .modal-selected { background: var(--sage-tint); border: 1px solid #d5e1cb; border-radius: var(--r-sm); padding: 10px 12px; margin-bottom: 14px; font-size: 13px; }
+    .modal-selected-title { font-size: 10.5px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; color: var(--sage); margin-bottom: 4px; }
+    .field { margin-bottom: 11px; }
+    .field label { display: block; font-size: 12.5px; font-weight: 600; margin-bottom: 4px; }
+    .field input, .field select, .field textarea {
+      width: 100%;
+      padding: 11px 13px;
+      border-radius: 11px;
+      border: 1px solid var(--border-s);
+      font-family: inherit;
+      font-size: 14.5px;
+      color: var(--text);
+      background: var(--surface);
+      outline: none;
+    }
+    .field input:focus, .field select:focus, .field textarea:focus { border-color: var(--sage); }
+    .field-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .modal-actions { display: grid; gap: 8px; margin-top: 14px; }
+
+    .lightbox-box { max-width: 92vw; max-height: 88vh; display: flex; flex-direction: column; align-items: center; }
+    .lightbox-box img { max-width: 92vw; max-height: 78vh; border-radius: 14px; object-fit: contain; }
+    .lightbox-caption { color: #fff; font-size: 14.5px; font-weight: 600; margin-top: 10px; text-align: center; }
+    .lightbox-close { position: fixed; top: 16px; right: 16px; width: 40px; height: 40px; border-radius: 50%; background: rgba(255, 255, 255, 0.2); color: #fff; font-size: 24px; display: flex; align-items: center; justify-content: center; }
+
+    /* Адаптация планшетов */
+    @media (max-width: 1100px) { .phone-link { display: none; } }
+    @media (max-width: 940px) {
+      .hero-grid, .about-grid, .contacts-grid, .price-layout { grid-template-columns: 1fr; }
+      .gallery-grid { grid-template-columns: repeat(4, 1fr); }
+      .reviews-grid { grid-template-columns: 1fr; }
+      .visit-card { position: static; }
+    }
+
+    /* Компактная и быстрая мобильная версия */
+    @media (max-width: 720px) {
+      body { padding-bottom: 72px; }
+      section { padding: 34px 0; }
+      .container { padding: 0 16px; }
+      .header-inner { height: 58px; }
+      nav.desktop-nav, .header-actions .btn-sage { display: none; }
+      .burger-btn { display: flex; }
+      .brand-logo-wrap { height: 32px; border-radius: 8px; }
+
+      /* Короткий Hero с 3 фото сразу */
+      .hero { padding: 16px 0 30px; }
+      .hero-grid { gap: 16px; }
+      .hero-rating { font-size: 11.5px; padding: 4px 10px; margin-bottom: 10px; }
+      .hero h1 { font-size: 31px; margin-bottom: 8px; }
+      .hero-desc { font-size: 13.5px; margin-bottom: 14px; }
+      .hero-buttons { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 0; }
+      .hero-buttons .btn { width: 100%; padding: 11px 8px; font-size: 13.5px; }
+      .hero-chips, .hide-mobile { display: none !important; }
+      .hero-main-img { border-radius: 16px; aspect-ratio: 16 / 10; }
+      .hero-sub-img { height: 118px; border-radius: 14px; }
+
+      .section-title { font-size: 27px; margin-bottom: 10px; }
+      .section-lead { display: none; }
+
+      /* Все 8 фото галереи сразу видны компактной сеткой 2×4 */
+      .gallery-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 8px;
+      }
+      .gallery-card { aspect-ratio: 1 / 1.08; border-radius: 14px; }
+      .gallery-cap { font-size: 11.5px; padding: 18px 9px 7px; }
+
+      /* Компактный прайс */
+      .cat-tabs { flex-wrap: nowrap; overflow-x: auto; padding: 2px 16px 4px; margin: 0 -16px; -webkit-overflow-scrolling: touch; }
+      .cat-tabs::-webkit-scrollbar, .reviews-grid::-webkit-scrollbar { display: none; }
+      .price-panel { padding: 14px 12px; border-radius: 16px; }
+      .price-cat-header h3 { font-size: 22px; }
+      .service-row { padding: 10px 4px; gap: 8px; }
+      .service-name { font-size: 13.5px; }
+      .service-desc { display: none; }
+      .service-price { font-size: 14px; }
+      .visit-card.is-empty { display: none; }
+
+      /* О бюро */
+      .about-grid { gap: 16px; }
+      .about-logo-box { padding: 16px; }
+      .about-text p { font-size: 13.5px; margin-bottom: 8px; }
+
+      /* Отзывы свайпом */
+      .reviews-head { margin-bottom: 14px; }
+      .reviews-grid {
+        display: flex;
+        overflow-x: auto;
+        scroll-snap-type: x mandatory;
+        gap: 10px;
+        padding: 2px 16px 6px;
+        margin: 0 -16px;
+        -webkit-overflow-scrolling: touch;
+      }
+      .review-card { min-width: 84%; scroll-snap-align: start; padding: 16px; }
+      .review-text { font-size: 13px; }
+
+      /* Контакты */
+      .contact-card { padding: 18px 16px; border-radius: 16px; }
+      .contact-value { font-size: 15px; }
+      .contact-btns { grid-template-columns: 1fr; }
+      .map-card, .map-card iframe { min-height: 220px; border-radius: 16px; }
+
+      .mobile-dock { display: flex; }
+      #toast { bottom: calc(68px + env(safe-area-inset-bottom)); }
+
+      .modal-backdrop { align-items: flex-end; padding: 0; }
+      .modal-box { max-width: 100%; border-radius: 20px 20px 0 0; }
+      .modal-handle { display: block; }
+      .modal-header { padding: 12px 16px; }
+      .modal-body { padding: 14px 16px calc(20px + env(safe-area-inset-bottom)); }
+      .field-row { grid-template-columns: 1fr; }
+      .field input, .field select, .field textarea { font-size: 16px; }
+    }
+  </style>
+</head>
+<body>
+  <div id="scroll-progress"></div>
+
+  <!-- Шапка -->
+  <header id="header">
+    <div class="container header-inner">
+      <a href="#" class="brand" aria-label="B'EAURO">
+        <div class="brand-logo-wrap">
+          <img src="logo.png" alt="B'EAURO" width="120" height="40" decoding="async" />
+        </div>
+      </a>
+
+      <nav class="desktop-nav">
+        <a href="#gallery">Работы и фото</a>
+        <a href="#price">Прайс</a>
+        <a href="#about">О бюро</a>
+        <a href="#reviews">Отзывы</a>
+        <a href="#contacts">Контакты</a>
+      </nav>
+
+      <div class="header-actions">
+        <a href="tel:+79039032427" class="phone-link">+7 (903) 903-24-27</a>
+        <button type="button" class="cart-btn" id="header-cart-btn">
+          <span>Визит</span>
+          <span class="cart-count" id="header-cart-count">0</span>
+        </button>
+        <button type="button" class="btn btn-sage" onclick="openBookingModal()">Записаться</button>
+        <button type="button" class="burger-btn" id="burger-btn" aria-label="Меню">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+
+    <div class="mobile-menu" id="mobile-menu">
+      <a href="#gallery">Работы и фото <span>→</span></a>
+      <a href="#price">Прайс-лист <span>→</span></a>
+      <a href="#about">О бюро <span>→</span></a>
+      <a href="#reviews">Отзывы <span>→</span></a>
+      <a href="#contacts">Контакты <span>→</span></a>
+    </div>
+  </header>
+
+  <!-- Главный экран (сразу 3 фото студии) -->
+  <section class="hero">
+    <div class="container hero-grid">
+      <div>
+        <div class="hero-rating">
+          <span class="stars">★★★★★</span>
+          <span>5.0 · 161 отзыв · Каменская, 84В</span>
+        </div>
+        <h1>Бюро красоты и <em>эстетики</em> в Новосибирске</h1>
+        <p class="hero-desc">
+          Маникюр, педикюр, стрижки, ресницы, брови, массаж и уход рядом с м. Сибирская. Ежедневно 9:00–21:00.
+        </p>
+        <div class="hero-buttons">
+          <button type="button" class="btn btn-sage" onclick="openBookingModal()">Записаться</button>
+          <a href="#price" class="btn btn-outline">Прайс</a>
+        </div>
+        <div class="hero-chips">
+          <span class="hero-chip">Хорошее место · 5.0</span>
+          <span class="hero-chip">Кофе и уют</span>
+          <span class="hero-chip">м. Сибирская</span>
+        </div>
+      </div>
+
+      <div class="hero-media">
+        <div class="hero-main-img" onclick="openLightbox('reception.jpg', 'Ресепшен B’EAURO')">
+          <img src="reception.jpg" alt="Ресепшен салона красоты B'EAURO" fetchpriority="high" decoding="async" />
+          <span class="photo-tag">ул. Каменская, 84В</span>
+        </div>
+        <div class="hero-sub-grid">
+          <div class="hero-sub-img" onclick="openLightbox('interior.jpg', 'Двухэтажный интерьер B’EAURO')">
+            <img src="interior.jpg" alt="Интерьер B'EAURO" decoding="async" />
+            <span class="photo-tag">Интерьер</span>
+          </div>
+          <div class="hero-sub-img" onclick="openLightbox('exterior.jpg', 'Вход в B’EAURO на Каменской, 84В')">
+            <img src="exterior.jpg" alt="Фасад B'EAURO" decoding="async" />
+            <span class="photo-tag">9:00 – 21:00</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Галерея: все остальные 8 фото сразу видны клиенту -->
+  <section id="gallery" class="section-sage lazy-section">
+    <div class="container">
+      <span class="eyebrow">Галерея</span>
+      <h2 class="section-title">Работы и <em>атмосфера</em></h2>
+
+      <div class="gallery-grid">
+        <div class="gallery-card" onclick="openLightbox('nails-wine.jpg', 'Маникюр E.Mi')">
+          <img src="nails-wine.jpg" alt="Маникюр E.Mi" loading="lazy" decoding="async" />
+          <div class="gallery-cap">Маникюр E.Mi</div>
+        </div>
+        <div class="gallery-card" onclick="openLightbox('hair-bob.jpg', 'Стрижка каре')">
+          <img src="hair-bob.jpg" alt="Стрижка каре" loading="lazy" decoding="async" />
+          <div class="gallery-cap">Стрижка каре</div>
+        </div>
+        <div class="gallery-card" onclick="openLightbox('nails-red.jpg', 'Красный маникюр')">
+          <img src="nails-red.jpg" alt="Красный маникюр" loading="lazy" decoding="async" />
+          <div class="gallery-cap">Красный маникюр</div>
+        </div>
+        <div class="gallery-card" onclick="openLightbox('lashes.jpg', 'Ламинирование ресниц')">
+          <img src="lashes.jpg" alt="Ламинирование ресниц" loading="lazy" decoding="async" />
+          <div class="gallery-cap">Ресницы</div>
+        </div>
+        <div class="gallery-card" onclick="openLightbox('massage.jpg', 'Массаж спины')">
+          <img src="massage.jpg" alt="Массаж спины" loading="lazy" decoding="async" />
+          <div class="gallery-cap">Массаж спины</div>
+        </div>
+        <div class="gallery-card" onclick="openLightbox('cabinet.jpg', 'Кабинет массажа и ухода')">
+          <img src="cabinet.jpg" alt="Кабинет массажа и ухода" loading="lazy" decoding="async" />
+          <div class="gallery-cap">Кабинет ухода</div>
+        </div>
+        <div class="gallery-card" onclick="openLightbox('decor.jpg', 'Детали интерьера B’EAURO')">
+          <img src="decor.jpg" alt="Детали интерьера" loading="lazy" decoding="async" />
+          <div class="gallery-cap">Детали интерьера</div>
+        </div>
+        <div class="gallery-card" onclick="openLightbox('interior.jpg', 'Двухэтажный холл B’EAURO')">
+          <img src="interior.jpg" alt="Двухэтажный холл" loading="lazy" decoding="async" />
+          <div class="gallery-cap">Холл студии</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Компактный прайс-лист -->
+  <section id="price" class="lazy-section">
+    <div class="container">
+      <span class="eyebrow">Услуги</span>
+      <h2 class="section-title">Прайс-лист</h2>
+      <p class="section-lead">Выберите раздел или найдите услугу через поиск. Нажимайте <strong>+</strong>, чтобы собрать визит.</p>
+
+      <div class="price-toolbar">
+        <div class="search-box">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+            <circle cx="11" cy="11" r="7"></circle>
+            <line x1="20" y1="20" x2="16.65" y2="16.65"></line>
+          </svg>
+          <input type="text" id="price-search" placeholder="Поиск: маникюр, каре, ресницы, массаж..." autocomplete="off" />
+          <button type="button" class="search-clear hidden" id="search-clear" aria-label="Очистить">×</button>
+        </div>
+        <div class="cat-tabs" id="cat-tabs"></div>
+      </div>
+
+      <div class="price-layout">
+        <div class="price-panel" id="price-panel"></div>
+
+        <aside class="visit-card is-empty" id="visit-card">
+          <div class="visit-head">
+            <h4>Ваш визит</h4>
+            <button type="button" class="visit-clear hidden" id="visit-clear">Очистить</button>
+          </div>
+          <div id="visit-items-wrap"></div>
+          <div class="visit-total-row">
+            <span>Ориентировочно</span>
+            <strong id="visit-total">0 ₽</strong>
+          </div>
+          <button type="button" class="btn btn-sage" onclick="openBookingModal()">Записаться</button>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <!-- О бюро -->
+  <section id="about" class="section-white lazy-section">
+    <div class="container about-grid">
+      <div class="about-logo-box">
+        <img src="logo.png" alt="B'EAURO — Бюро красоты и эстетики" loading="lazy" decoding="async" />
+      </div>
+
+      <div class="about-text">
+        <span class="eyebrow">О бюро</span>
+        <h2 class="section-title">Уют и <em>качество</em></h2>
+        <p>
+          Двухэтажная студия со спокойной атмосферой, ароматным кофе и внимательными мастерами. Работаем на оригинальной косметике и строго соблюдаем стерильность.
+        </p>
+        <p class="hide-mobile">
+          У нас удобно совмещать уход за ногтями, бровями, волосами и телом в одном визите — без спешки и суеты.
+        </p>
+        <div class="about-pills">
+          <span class="about-pill">Материалы E.Mi</span>
+          <span class="about-pill">Стерильность</span>
+          <span class="about-pill">9:00 – 21:00</span>
+          <span class="about-pill">м. Сибирская</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Отзывы -->
+  <section id="reviews" class="section-sage lazy-section">
+    <div class="container">
+      <div class="reviews-head">
+        <div>
+          <span class="eyebrow">Отзывы</span>
+          <h2 class="section-title">О нас на <em>Картах</em></h2>
+        </div>
+        <a href="https://yandex.ru/maps/?text=Бьюро%20Новосибирск%20улица%20Каменская%2084В" target="_blank" rel="noopener" class="yandex-pill">
+          <b>5.0</b>
+          <div>
+            <div class="stars">★★★★★</div>
+            <span>161 отзыв · все ↗</span>
+          </div>
+        </a>
+      </div>
+
+      <div class="reviews-grid">
+        <article class="review-card">
+          <div>
+            <div class="review-top">
+              <div class="review-author">
+                <div class="review-avatar">И</div>
+                <div><strong>Ирина Перфильева</strong><span class="review-date">5 декабря</span></div>
+              </div>
+              <div class="stars">★★★★★</div>
+            </div>
+            <p class="review-text">«Приятный интерьер и атмосфера, всё со вкусом. Приветливый администратор Евгения и вкусный кофе. Почти год хожу сюда на маникюр, педикюр, брови к Анне и депиляцию к Наталье — настоящие профи!»</p>
+          </div>
+          <span class="review-tag">Маникюр, брови, депиляция</span>
+        </article>
+
+        <article class="review-card">
+          <div>
+            <div class="review-top">
+              <div class="review-author">
+                <div class="review-avatar">О</div>
+                <div><strong>Ольга Е.</strong><span class="review-date">16 ноября</span></div>
+              </div>
+              <div class="stars">★★★★★</div>
+            </div>
+            <p class="review-text">«Очень уютно и красиво. Мастера супер, кофе и сервис на высшем уровне.»</p>
+          </div>
+          <span class="review-tag">Сервис и атмосфера</span>
+        </article>
+
+        <article class="review-card">
+          <div>
+            <div class="review-top">
+              <div class="review-author">
+                <div class="review-avatar">A</div>
+                <div><strong>Anastasia Kozidub</strong><span class="review-date">10 сентября</span></div>
+              </div>
+              <div class="stars">★★★★★</div>
+            </div>
+            <p class="review-text">«Мастер Анна, большое спасибо за невероятную красоту, вы подчёркиваете красоту девушек, вы прекрасны 🌸»</p>
+          </div>
+          <span class="review-tag">Мастер Анна</span>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Контакты -->
+  <section id="contacts" class="lazy-section">
+    <div class="container">
+      <span class="eyebrow">Контакты</span>
+      <h2 class="section-title">Ждём вас <em>в B'EAURO</em></h2>
+
+      <div class="contacts-grid">
+        <div class="contact-card">
+          <div>
+            <div class="contact-item">
+              <div class="contact-label">Адрес</div>
+              <div class="contact-value">Новосибирск, ул. Каменская, 84В</div>
+            </div>
+            <div class="contact-item">
+              <div class="contact-label">График</div>
+              <div class="contact-value">Ежедневно, 09:00 – 21:00</div>
+            </div>
+            <div class="contact-item">
+              <div class="contact-label">Телефон</div>
+              <div class="contact-value"><a href="tel:+79039032427">+7 (903) 903-24-27</a></div>
+            </div>
+          </div>
+
+          <div class="contact-btns">
+            <button type="button" class="btn btn-sage" onclick="openBookingModal()">Записаться</button>
+            <a href="https://wa.me/79039032427" target="_blank" rel="noopener" class="btn btn-coffee">WhatsApp</a>
+          </div>
+        </div>
+
+        <div class="map-card" id="map-wrap">
+          <div class="map-placeholder">Загрузка карты…</div>
+          <iframe
+            id="yandex-map"
+            title="Карта B'EAURO Новосибирск"
+            data-src="https://yandex.ru/map-widget/v1/?text=%D0%9D%D0%BE%D0%B2%D0%BE%D1%81%D0%B8%D0%B1%D0%B8%D1%80%D1%81%D0%BA%2C%20%D1%83%D0%BB%D0%B8%D1%86%D0%B0%20%D0%9A%D0%B0%D0%BC%D0%B5%D0%BD%D1%81%D0%BA%D0%B0%D1%8F%2C%2084%D0%92%20%D0%91%D1%8C%D1%8E%D1%80%D0%BE&z=16"
+            allowfullscreen>
+          </iframe>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Подвал -->
+  <footer>
+    <div class="container footer-inner">
+      <div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap;">
+        <span class="footer-logo"><img src="logo.png" alt="B'EAURO" loading="lazy" /></span>
+        <span>ул. Каменская, 84В · 09:00–21:00</span>
+      </div>
+      <span>© 2026 B'EAURO</span>
+    </div>
+  </footer>
+
+  <div id="toast" role="status" aria-live="polite"></div>
+
+  <!-- Мобильная нижняя панель -->
+  <div class="mobile-dock">
+    <a href="#price">Прайс</a>
+    <a href="https://wa.me/79039032427" target="_blank" rel="noopener">WhatsApp</a>
+    <button type="button" class="dock-primary" onclick="openBookingModal()">Записаться <span id="dock-count"></span></button>
+  </div>
+
+  <!-- Модальное окно записи -->
+  <div class="modal-backdrop hidden" id="booking-modal">
+    <div class="modal-box">
+      <div class="modal-handle" aria-hidden="true"></div>
+      <div class="modal-header">
+        <h3>Запись в B'EAURO</h3>
+        <button type="button" class="modal-close" id="booking-close" aria-label="Закрыть">×</button>
+      </div>
+      <div class="modal-body">
+        <div class="modal-selected hidden" id="modal-selected">
+          <div class="modal-selected-title">Выбранные услуги</div>
+          <div id="modal-selected-list"></div>
+        </div>
+
+        <form id="booking-form">
+          <div class="field-row">
+            <div class="field">
+              <label for="bk-name">Имя *</label>
+              <input type="text" id="bk-name" placeholder="Ирина" autocomplete="name" required />
+            </div>
+            <div class="field">
+              <label for="bk-phone">Телефон *</label>
+              <input type="tel" id="bk-phone" placeholder="+7 (___) ___-__-__" autocomplete="tel" required />
+            </div>
+          </div>
+
+          <div class="field-row">
+            <div class="field">
+              <label for="bk-date">Удобное время</label>
+              <input type="text" id="bk-date" placeholder="Завтра после 14:00" />
+            </div>
+            <div class="field">
+              <label for="bk-cat">Направление</label>
+              <select id="bk-cat">
+                <option value="Уточнить у администратора">Выбрать…</option>
+                <option>Маникюр и педикюр</option>
+                <option>Брови и ресницы</option>
+                <option>Парикмахерский зал</option>
+                <option>Массаж и спа</option>
+                <option>Депиляция</option>
+                <option>Косметология</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="bk-comment">Пожелания</label>
+            <textarea id="bk-comment" rows="2" placeholder="Например, к мастеру Анне или Наталье"></textarea>
+          </div>
+
+          <div class="modal-actions">
+            <button type="submit" class="btn btn-sage">Отправить в WhatsApp →</button>
+            <a href="tel:+79039032427" class="btn btn-outline">Позвонить администратору</a>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- Лайтбокс -->
+  <div class="modal-backdrop hidden" id="lightbox-modal">
+    <button type="button" class="lightbox-close" id="lightbox-close" aria-label="Закрыть">×</button>
+    <div class="lightbox-box">
+      <img id="lightbox-img" src="" alt="" />
+      <div class="lightbox-caption" id="lightbox-caption"></div>
+    </div>
+  </div>
+
+  <script>
+    /* Демо-прайс по направлениям B'EAURO */
+    const RAW_PRICES = `
+#Маникюр и педикюр
+Маникюр с покрытием E.Mi|2400|Аппаратный / комбинированный маникюр и покрытие
+Гигиенический маникюр|1300|Без покрытия
+Укрепление гелем|600|К основной услуге
+Педикюр с покрытием|3100|Обработка стоп, пальцев и гель-лак
+Аппаратный педикюр|2500|Без покрытия
+Педикюр (пальцы) + гель-лак|2300|
+Японский маникюр|1900|Натуральный блеск и укрепление
+Снятие покрытия|600|Без последующего покрытия
+
+#Брови и ресницы
+Ламинирование ресниц|2500|Изгиб и окрашивание натуральных ресниц
+Архитектура и окрашивание бровей|1500|Форма, коррекция и окрашивание
+Долговременная укладка бровей|2400|Укладка + коррекция + окрашивание
+Коррекция бровей|800|Пинцет / воск
+Окрашивание ресниц|700|
+Ботокс для бровей|600|Уход и питание
+
+#Парикмахерский зал
+Женская стрижка|2400|Мытьё, стрижка и укладка по форме
+Окрашивание в один тон|4500|Подбор оттенка по длине
+Сложное окрашивание|9500|AirTouch / балаяж / шатуш
+Укладка на брашинг / локоны|2200|Мытьё включено
+Восстанавливающий уход|2500|Глубокое питание и блеск
+Мужская стрижка|1800|Мытьё и укладка
+
+#Массаж
+Классический массаж спины (40 мин)|2200|Снятие мышечного напряжения
+Общий массаж всего тела (60 мин)|3200|Расслабляющий или классический
+Шейно-воротниковая зона (30 мин)|1600|Проработка зажимов
+Лимфодренажный массаж (60 мин)|3000|Тонус и лёгкость
+Массаж лица скульптурный|2400|Лифтинг и снятие отёчности
+
+#Депиляция
+Глубокое бикини|1700|Сахар / воск
+Классическое бикини|1100|
+Подмышечные впадины|800|
+Ноги полностью|1800|
+Голени с коленом|1100|
+Комплекс: бикини + подмышки|2300|
+
+#Косметология
+Комбинированная чистка лица|3800|Глубокое очищение и маска
+Уход по типу кожи|3000|Очищение, сыворотка и маска
+Всесезонный пилинг|3500|Сияние и обновление кожи
+Консультация косметолога|1000|Бесплатно при процедуре
+`.trim();
+
+    const PRICE_DATA = [];
+    let cur = null, uid = 1;
+    RAW_PRICES.split('\n').forEach(raw => {
+      const line = raw.trim();
+      if (!line) return;
+      if (line.startsWith('#')) {
+        cur = { category: line.slice(1).trim(), items: [] };
+        PRICE_DATA.push(cur);
+      } else if (cur) {
+        const [name, price, desc = ''] = line.split('|');
+        cur.items.push({ id: uid++, cat: cur.category, name: name.trim(), price: Number(price), desc: desc.trim() });
+      }
+    });
+
+    const ALL_ITEMS = PRICE_DATA.flatMap(c => c.items);
+    let activeCategory = PRICE_DATA[0].category;
+    let isExpanded = false;
+    let searchQuery = '';
+    const selectedServices = new Map();
+
+    const tabsEl = document.getElementById('cat-tabs');
+    const panelEl = document.getElementById('price-panel');
+    const searchInput = document.getElementById('price-search');
+    const searchClear = document.getElementById('search-clear');
+    const visitCard = document.getElementById('visit-card');
+    const visitClearBtn = document.getElementById('visit-clear');
+    const toastEl = document.getElementById('toast');
+    let toastTimer = null;
+
+    function fmt(n) { return n.toLocaleString('ru-RU') + ' ₽'; }
+    function esc(s) { return s.replace(/[&<>"']/g, m => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[m])); }
+    function showToast(text) {
+      toastEl.textContent = text;
+      toastEl.classList.add('show');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => toastEl.classList.remove('show'), 1800);
+    }
+
+    function renderTabs() {
+      tabsEl.innerHTML = PRICE_DATA.map(c => `
+        <button type="button" class="cat-tab ${!searchQuery && c.category === activeCategory ? 'active' : ''}" data-cat="${esc(c.category)}">
+          ${esc(c.category)}<small>${c.items.length}</small>
+        </button>
+      `).join('');
+
+      tabsEl.querySelectorAll('.cat-tab').forEach(btn => {
+        btn.addEventListener('click', () => {
+          activeCategory = btn.dataset.cat;
+          isExpanded = false;
+          if (searchQuery) { searchQuery = ''; searchInput.value = ''; searchClear.classList.add('hidden'); }
+          renderTabs();
+          renderPriceList();
+        });
+      });
+    }
+
+    function renderPriceList() {
+      const q = searchQuery.trim().toLowerCase();
+      let fullList = [];
+      let title = activeCategory;
+
+      if (q) {
+        fullList = ALL_ITEMS.filter(i => i.name.toLowerCase().includes(q) || i.desc.toLowerCase().includes(q) || i.cat.toLowerCase().includes(q));
+        title = `Поиск: «${searchQuery.trim()}»`;
+      } else {
+        const found = PRICE_DATA.find(c => c.category === activeCategory);
+        fullList = found ? found.items : [];
+      }
+
+      if (!fullList.length) {
+        panelEl.innerHTML = `<div class="empty-search">Ничего не найдено по запросу «${esc(searchQuery)}».</div>`;
+        return;
+      }
+
+      const limit = window.innerWidth <= 720 ? 4 : 5;
+      const visible = isExpanded ? fullList : fullList.slice(0, limit);
+      const hiddenCount = fullList.length - visible.length;
+
+      panelEl.innerHTML = `
+        <div class="price-cat-header">
+          <h3>${esc(title)}</h3>
+          <span>${fullList.length} усл.</span>
+        </div>
+        ${visible.map(item => {
+          const added = selectedServices.has(item.id);
+          return `
+            <div class="service-row">
+              <div class="service-info">
+                ${q ? `<span class="service-cat-pill">${esc(item.cat)}</span>` : ''}
+                <div class="service-name">${esc(item.name)}</div>
+                ${item.desc ? `<div class="service-desc">${esc(item.desc)}</div>` : ''}
+              </div>
+              <div class="service-right">
+                <div class="service-price">${fmt(item.price)}</div>
+                <button type="button" class="add-btn ${added ? 'added' : ''}" data-id="${item.id}" aria-label="${added ? 'Убрать' : 'Добавить'}">${added ? '✓' : '+'}</button>
+              </div>
+            </div>
+          `;
+        }).join('')}
+        ${fullList.length > limit ? `
+          <div class="expand-wrap">
+            <button type="button" class="expand-btn" id="toggle-expand-btn">
+              ${isExpanded ? 'Свернуть ↑' : `Показать ещё (${hiddenCount}) ↓`}
+            </button>
+          </div>
+        ` : ''}
+      `;
+
+      panelEl.querySelectorAll('.add-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const id = Number(btn.dataset.id);
+          const item = ALL_ITEMS.find(i => i.id === id);
+          if (!item) return;
+          if (selectedServices.has(id)) {
+            selectedServices.delete(id);
+            showToast(`Убрано: ${item.name}`);
+          } else {
+            selectedServices.set(id, item);
+            showToast(`Добавлено: ${item.name}`);
+          }
+          renderPriceList();
+          renderVisitCart();
+        });
+      });
+
+      const toggleBtn = document.getElementById('toggle-expand-btn');
+      if (toggleBtn) {
+        toggleBtn.addEventListener('click', () => {
+          const wasExpanded = isExpanded;
+          isExpanded = !isExpanded;
+          renderPriceList();
+          if (wasExpanded) document.getElementById('price').scrollIntoView({ behavior: 'smooth', block: 'start' });
+        });
+      }
+    }
+
+    function renderVisitCart() {
+      const wrap = document.getElementById('visit-items-wrap');
+      const totalEl = document.getElementById('visit-total');
+      const headerCount = document.getElementById('header-cart-count');
+      const dockCount = document.getElementById('dock-count');
+
+      const arr = Array.from(selectedServices.values());
+      const sum = arr.reduce((acc, i) => acc + i.price, 0);
+
+      headerCount.textContent = arr.length;
+      dockCount.textContent = arr.length ? `(${arr.length})` : '';
+      totalEl.textContent = fmt(sum);
+      visitClearBtn.classList.toggle('hidden', !arr.length);
+      visitCard.classList.toggle('is-empty', !arr.length);
+
+      if (!arr.length) {
+        wrap.innerHTML = `<div class="visit-empty">Нажмите <strong>+</strong> рядом с услугой, чтобы собрать визит.</div>`;
+        return;
+      }
+
+      wrap.innerHTML = `
+        <div class="visit-items">
+          ${arr.map(i => `
+            <div class="visit-item">
+              <div>${esc(i.name)}</div>
+              <div style="display:flex;align-items:center;gap:6px;">
+                <span class="visit-item-price">${fmt(i.price)}</span>
+                <button type="button" class="visit-item-del" onclick="removeService(${i.id})" aria-label="Удалить">×</button>
+              </div>
+            </div>
+          `).join('')}
+        </div>
+      `;
+    }
+
+    visitClearBtn.addEventListener('click', () => {
+      selectedServices.clear();
+      renderPriceList();
+      renderVisitCart();
+    });
+    window.removeService = function(id) {
+      selectedServices.delete(id);
+      renderPriceList();
+      renderVisitCart();
+    };
+
+    searchInput.addEventListener('input', () => {
+      searchQuery = searchInput.value;
+      isExpanded = false;
+      searchClear.classList.toggle('hidden', !searchQuery);
+      renderTabs();
+      renderPriceList();
+    });
+    searchClear.addEventListener('click', () => {
+      searchQuery = '';
+      isExpanded = false;
+      searchInput.value = '';
+      searchClear.classList.add('hidden');
+      renderTabs();
+      renderPriceList();
+    });
+
+    /* Модалка записи */
+    const bookingModal = document.getElementById('booking-modal');
+    window.openBookingModal = function() {
+      const box = document.getElementById('modal-selected');
+      const list = document.getElementById('modal-selected-list');
+      const arr = Array.from(selectedServices.values());
+      if (arr.length) {
+        const sum = arr.reduce((a, i) => a + i.price, 0);
+        list.innerHTML = arr.map(i => `• ${esc(i.name)} — <strong>${fmt(i.price)}</strong>`).join('<br>') + `<div style="margin-top:6px;font-weight:700;">Итого: ~${fmt(sum)}</div>`;
+        box.classList.remove('hidden');
+      } else {
+        box.classList.add('hidden');
+      }
+      bookingModal.classList.remove('hidden');
+      document.body.classList.add('modal-open');
+    };
+    function closeBookingModal() {
+      bookingModal.classList.add('hidden');
+      document.body.classList.remove('modal-open');
+    }
+    document.getElementById('booking-close').addEventListener('click', closeBookingModal);
+    document.getElementById('header-cart-btn').addEventListener('click', openBookingModal);
+    bookingModal.addEventListener('click', e => { if (e.target === bookingModal) closeBookingModal(); });
+
+    document.getElementById('booking-form').addEventListener('submit', e => {
+      e.preventDefault();
+      const name = document.getElementById('bk-name').value.trim();
+      const phone = document.getElementById('bk-phone').value.trim();
+      const date = document.getElementById('bk-date').value.trim();
+      const cat = document.getElementById('bk-cat').value;
+      const comment = document.getElementById('bk-comment').value.trim();
+      const arr = Array.from(selectedServices.values());
+
+      let msg = `Здравствуйте! Хочу записаться в B'EAURO (ул. Каменская, 84В).\nИмя: ${name}\nТелефон: ${phone}\n`;
+      if (date) msg += `Время: ${date}\n`;
+      if (arr.length) {
+        const sum = arr.reduce((a, i) => a + i.price, 0);
+        msg += `\nУслуги:\n` + arr.map(i => `— ${i.name} (${fmt(i.price)})`).join('\n') + `\nОриентировочно: ${fmt(sum)}\n`;
+      } else {
+        msg += `Направление: ${cat}\n`;
+      }
+      if (comment) msg += `Комментарий: ${comment}\n`;
+
+      window.open(`https://wa.me/79039032427?text=${encodeURIComponent(msg)}`, '_blank', 'noopener');
+      closeBookingModal();
+    });
+
+    /* Лайтбокс */
+    const lightboxModal = document.getElementById('lightbox-modal');
+    window.openLightbox = function(src, caption) {
+      document.getElementById('lightbox-img').src = src;
+      document.getElementById('lightbox-caption').textContent = caption;
+      lightboxModal.classList.remove('hidden');
+      document.body.classList.add('modal-open');
+    };
+    function closeLightbox() {
+      lightboxModal.classList.add('hidden');
+      document.body.classList.remove('modal-open');
+    }
+    document.getElementById('lightbox-close').addEventListener('click', closeLightbox);
+    lightboxModal.addEventListener('click', e => { if (e.target === lightboxModal) closeLightbox(); });
+
+    /* Мобильное меню */
+    const burgerBtn = document.getElementById('burger-btn');
+    const mobileMenu = document.getElementById('mobile-menu');
+    const header = document.getElementById('header');
+    function closeMenu() { burgerBtn.classList.remove('open'); mobileMenu.classList.remove('open'); }
+    burgerBtn.addEventListener('click', e => {
+      e.stopPropagation();
+      burgerBtn.classList.toggle('open');
+      mobileMenu.classList.toggle('open');
+    });
+    mobileMenu.querySelectorAll('a').forEach(a => a.addEventListener('click', closeMenu));
+    document.addEventListener('click', e => { if (mobileMenu.classList.contains('open') && !header.contains(e.target)) closeMenu(); });
+
+    /* Лёгкий скролл через rAF + кэширование высоты */
+    const progressBar = document.getElementById('scroll-progress');
+    let maxScroll = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+    let ticking = false;
+
+    function recalcHeight() { maxScroll = Math.max(1, document.documentElement.scrollHeight - window.innerHeight); }
+    window.addEventListener('resize', recalcHeight, { passive: true });
+    if ('ResizeObserver' in window) new ResizeObserver(recalcHeight).observe(document.body);
+
+    window.addEventListener('scroll', () => {
+      if (ticking) return;
+      ticking = true;
+      requestAnimationFrame(() => {
+        ticking = false;
+        const y = window.scrollY;
+        const pct = Math.min(100, Math.max(0, (y / maxScroll) * 100));
+        progressBar.style.transform = `translate3d(${(pct - 100).toFixed(2)}%, 0, 0)`;
+        header.classList.toggle('scrolled', y > 10);
+      });
+    }, { passive: true });
+
+    /* Отложенная загрузка Яндекс Карт — ноль лагов при открытии */
+    const mapFrame = document.getElementById('yandex-map');
+    const mapWrap = document.getElementById('map-wrap');
+    if (mapFrame && mapWrap && 'IntersectionObserver' in window) {
+      const mapObs = new IntersectionObserver(entries => {
+        if (!entries[0].isIntersecting) return;
+        mapFrame.src = mapFrame.dataset.src;
+        mapFrame.addEventListener('load', () => {
+          const ph = mapWrap.querySelector('.map-placeholder');
+          if (ph) ph.remove();
+        }, { once: true });
+        mapObs.disconnect();
+      }, { rootMargin: '300px 0px' });
+      mapObs.observe(mapWrap);
+    }
+
+    document.addEventListener('keydown', e => {
+      if (e.key === 'Escape') { closeBookingModal(); closeLightbox(); closeMenu(); }
+    });
+
+    renderTabs();
+    renderPriceList();
+    renderVisitCart();
+  </script>
+</body>
+</html>
